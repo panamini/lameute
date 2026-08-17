@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="La Meute — composez l’ordre des chiens, prévoyez la réaction en chaîne, puis lâchez Bernard."
+    />
+    <title>La Meute</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2732%27 fill=%27%23fffaf1%27/%3E%3Cpath d=%27M15 39c7-2 9-7 8-13-1-7 5-10 10-7 5 3 2 10-3 10-6 0-11 4-12 10%27 fill=%27none%27 stroke=%27%237e3f3c%27 stroke-width=%274%27 stroke-linecap=%27round%27/%3E%3Ccircle cx=%2743%27 cy=%2720%27 r=%276%27 fill=%27%23a6534e%27/%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="./src/styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="#game" aria-label="La Meute, revenir au jeu">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 48 48">
+              <path d="M9 31c2-8 8-12 16-11 8 1 11-5 8-10 8 2 11 10 7 16-3 5-10 6-15 4-5-2-9 0-12 6" />
+              <path d="M12 36c-5 0-8-3-8-8s3-8 8-8 8 3 8 8-3 8-8 8Z" />
+              <circle cx="35" cy="14" r="3.5" />
+            </svg>
+          </span>
+          <span class="brand-copy">
+            <strong>LA MEUTE</strong>
+            <small>Une promenade parfaitement maîtrisée.</small>
+          </span>
+        </a>
+        <button class="icon-button" id="sound-toggle" type="button" aria-pressed="true" aria-label="Couper le son">
+          <span aria-hidden="true" id="sound-icon">♪</span>
+        </button>
+      </header>
+
+      <section class="game-layout" id="game" aria-label="Jeu La Meute">
+        <section class="game-stage">
+          <div class="stage-heading">
+            <div>
+              <span class="eyebrow">RUE DES CROQUETTES · NIVEAU 1</span>
+              <h1>Préparez le passage de Bernard.</h1>
+            </div>
+            <div class="stage-status" id="stage-status" aria-live="polite">Construisez l’ordre</div>
+          </div>
+
+          <div class="board-frame" id="board-frame">
+            <svg
+              id="game-board"
+              class="game-board"
+              viewBox="0 0 1000 620"
+              role="img"
+              aria-labelledby="board-title board-description"
+            >
+              <title id="board-title">Plateau de jeu La Meute</title>
+              <desc id="board-description">
+                Six passants, trois chiens et une trajectoire de laisse à préparer avant l’exécution.
+              </desc>
+              <defs id="board-defs"></defs>
+              <g id="environment-layer"></g>
+              <g id="preview-zone-layer" aria-hidden="true"></g>
+              <g id="preview-path-layer" aria-hidden="true"></g>
+              <g id="pedestrian-layer"></g>
+              <g id="leash-layer" aria-hidden="true"></g>
+              <g id="dog-layer"></g>
+              <g id="effect-layer" aria-hidden="true"></g>
+            </svg>
+
+            <div class="first-use-nudge" id="first-use-nudge">
+              <span class="nudge-number">1</span>
+              <span>Commencez par le chien qui rassemble les passants.</span>
+            </div>
+
+          </div>
+
+          <div class="board-caption">
+            <div class="goal-mark">
+              <span>OBJECTIF</span>
+              <strong>6 / 6</strong>
+            </div>
+            <p id="forecast-copy" aria-live="polite">
+              Ajoutez un chien : le plateau montrera immédiatement ce qu’il va provoquer.
+            </p>
+            <div class="forecast-score" id="forecast-score" aria-label="Résultat prévu">
+              <span>PRÉVISION</span>
+              <strong>—</strong>
+            </div>
+          </div>
+        </section>
+
+        <aside class="planner" aria-label="Planification de la meute">
+          <div class="planner-heading">
+            <div>
+              <span class="eyebrow">PLANIFIER</span>
+              <h2>Construisez votre ordre</h2>
+              <p>Chaque choix transforme immédiatement le plateau.</p>
+            </div>
+            <button class="text-button" id="clear-order" type="button" disabled>Effacer</button>
+          </div>
+
+          <div class="order-rack" aria-label="Ordre d’action des chiens">
+            <div class="order-slot" data-slot="0"></div>
+            <button class="swap-button" data-swap="0" type="button" aria-label="Échanger les actions 1 et 2" disabled>⇄</button>
+            <div class="order-slot" data-slot="1"></div>
+            <button class="swap-button" data-swap="1" type="button" aria-label="Échanger les actions 2 et 3" disabled>⇄</button>
+            <div class="order-slot" data-slot="2"></div>
+          </div>
+
+          <div class="dog-picker" id="dog-picker" aria-label="Chiens disponibles"></div>
+
+          <div class="planner-footer">
+            <div class="keyboard-hint">
+              <kbd>1</kbd><kbd>2</kbd><kbd>3</kbd>
+              <span>ajoutent les chiens</span>
+            </div>
+            <button class="execute-button" id="execute-button" type="button" disabled>
+              <span class="execute-label">LANCER LA MEUTE</span>
+              <span class="execute-arrow" aria-hidden="true">→</span>
+            </button>
+          </div>
+        </aside>
+      </section>
+
+      <div class="result-panel" id="result-panel" role="dialog" aria-modal="true" aria-labelledby="result-title" hidden>
+        <div class="result-illustration" id="result-illustration" aria-hidden="true"></div>
+        <span class="eyebrow" id="result-eyebrow">RÉSULTAT</span>
+        <h2 id="result-title"></h2>
+        <p id="result-copy"></p>
+        <div class="result-score" id="result-score"></div>
+        <div class="result-actions">
+          <button class="button button-primary" id="result-primary" type="button"></button>
+          <button class="button button-secondary" id="result-replay" type="button">Revoir la séquence</button>
+        </div>
+      </div>
+    </main>
+
+    <noscript>La Meute nécessite JavaScript pour fonctionner.</noscript>
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>

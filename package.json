@@ -1,0 +1,19 @@
+{
+  "name": "la-meute",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "A deterministic dog-walking chain-reaction puzzle.",
+  "scripts": {
+    "dev": "node scripts/server.mjs --root . --port 4173",
+    "test": "node --test tests/*.test.mjs",
+    "check": "node --check src/model.js && node --check src/art.js && node --check src/main.js && node --check scripts/server.mjs && node --check scripts/smoke.mjs && node --test tests/*.test.mjs",
+    "build": "node scripts/build.mjs",
+    "serve:dist": "node scripts/server.mjs --root dist --port 4173",
+    "smoke": "node scripts/smoke.mjs",
+    "verify": "npm run check && npm run build && npm run smoke"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
