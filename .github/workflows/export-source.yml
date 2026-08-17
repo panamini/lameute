@@ -1,0 +1,34 @@
+name: Export source
+
+on:
+  push:
+    branches:
+      - export/chatgpt-package
+
+permissions:
+  contents: read
+
+jobs:
+  export:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+
+      - name: Upload source snapshot
+        uses: actions/upload-artifact@v6
+        with:
+          name: la-meute-chatgpt-source
+          path: |
+            .github
+            src
+            scripts
+            tests
+            index.html
+            package.json
+            README.md
+            PLAN.md
+            AGENTS.md
+            .gitignore
+          include-hidden-files: true
+          if-no-files-found: error
